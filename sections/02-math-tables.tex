@@ -1,0 +1,45 @@
+% !TeX root = ../main.tex
+
+\section{公式与表格}
+\subsection{行内公式与自动编号}
+\begin{frame}{\subsecname}
+  行内公式示例：设输入为 \(x\)，参数为 \(a,b\)，输出为 \(y\)。
+  \begin{equation}\label{eq:demo-linear}
+    y=ax+b .
+  \end{equation}
+  公式引用示例：公式 \eqref{eq:demo-linear} 的编号由章节自动生成。
+\end{frame}
+
+\subsection{多行公式与无编号公式}
+\begin{frame}{\subsecname}
+  多行公式示例：下面两行共用一个编号。
+  \begin{equation}\label{eq:demo-aligned}
+    \begin{aligned}
+      f(x)&=ax+b,\\
+      f'(x)&=a .
+    \end{aligned}
+  \end{equation}
+  无编号公式示例：
+  \begin{equation*}
+    x+y=y+x .
+  \end{equation*}
+  跨页公式引用示例：第 \pageref{eq:demo-linear} 页的公式
+  \eqref{eq:demo-linear} 给出了输入与输出的线性关系。
+\end{frame}
+
+\subsection{三线表与页面引用}
+\begin{frame}{\subsecname}
+  表格示例：下列文字和数值仅展示排版，不代表实验结果。
+  \begin{center}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{lcc}
+      \toprule
+      项目 & 示例列 A & 示例列 B\\
+      \midrule
+      示例项一 & 1.0 & 2.0\\
+      示例项二 & 3.0 & \alert{4.0}\\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  页面引用示例：段落与强调见第 \pageref{demo-text} 页。
+\end{frame}

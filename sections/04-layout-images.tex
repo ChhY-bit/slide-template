@@ -1,0 +1,118 @@
+% !TeX root = ../main.tex
+
+\section{文字版式与图片}
+\subsection{文字布局}
+\begin{frame}{双栏文字}
+  % T 表示首行顶部对齐；两栏宽度之和小于正文宽度，留出栏间距。
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.47\textwidth}
+      \alert{左栏标题示例}\par\medskip
+      左栏正文示例：这里填写背景、问题或已有方法。
+      \begin{equation}\label{eq:column-model}
+        y=ax+b .
+      \end{equation}
+      公式说明示例：\(a\) 为斜率，\(b\) 为截距。
+    \end{column}
+    \begin{column}{.47\textwidth}
+      \alert{右栏标题示例}\par\medskip
+      右栏正文示例：这里填写对应思路、改进或观察。
+      \begin{equation}\label{eq:column-change}
+        \Delta y=a\,\Delta x .
+      \end{equation}
+      公式说明示例：由公式 \eqref{eq:column-model}，
+      输入变化对应输出变化。
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\subsection{图文布局}
+\begin{frame}{左文右图}
+  \begin{columns}[c,onlytextwidth]
+    % 改动栏宽时，同时检查文字换行和图片尺寸。
+    \begin{column}{.52\textwidth}
+      \alert{图文说明示例}\par\medskip
+      左侧填写图片对应的说明，右侧展示主要图片。
+      \par\bigskip
+      \begin{itemize}
+        \item 图片要点示例一
+        \item 图片要点示例二
+      \end{itemize}
+    \end{column}
+    \begin{column}{.42\textwidth}
+      \centering
+      % 同时限制宽高，keepaspectratio 保持比例；PDF 保留矢量清晰度。
+      \includegraphics[width=.8\linewidth,height=210bp,keepaspectratio]{assets/logos/bit-emblem-color.pdf}
+      \par\medskip
+      \captionof{figure}{彩色校徽}\label{fig:side-emblem}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{上图下文}
+  \par % 先结束 frame 参数扫描，避免下方分组被识别为副标题。
+  {\centering
+    \includegraphics[width=.78\linewidth,height=135bp,keepaspectratio]{assets/logos/bit-lockup-horizontal-color-black.pdf}
+    \par\medskip
+    \captionof{figure}{校徽与校名横向组合}\label{fig:top-lockup}
+  }
+  \bigskip
+  \alert{下方文字示例}\par\medskip
+  这里填写对上方图片的解释，适合横向图片与简短文字组合。
+\end{frame}
+
+\subsection{图片布局}
+\begin{frame}{单张大图}
+  \centering
+  % 以高度为主要约束；不要分别强制宽高而使图片变形。
+  \includegraphics[width=\linewidth,height=245bp,keepaspectratio]{assets/logos/bit-emblem-color.pdf}
+  \par\medskip
+  \captionof{figure}{单图说明示例：这里填写图片名称或主要观察。}\label{fig:large-emblem}
+\end{frame}
+
+\begin{frame}{双图对比}
+  % 相同高度的图片区域使两侧说明对齐，图片本身保持原始比例。
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.47\textwidth}
+      \centering
+      \begin{minipage}[c][185bp][c]{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,height=175bp,keepaspectratio]{assets/logos/bit-lockup-horizontal-color-black.pdf}
+      \end{minipage}
+      \par\medskip
+      \captionof{figure}{学校标识}\label{fig:compare-school}
+      \par\medskip
+      对比说明示例 A
+    \end{column}
+    \begin{column}{.47\textwidth}
+      \centering
+      \begin{minipage}[c][185bp][c]{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,height=175bp,keepaspectratio]{assets/logos/pi-control-lab-logo.png}
+      \end{minipage}
+      \par\medskip
+      \captionof{figure}{实验室标识}\label{fig:compare-lab}
+      \par\medskip
+      对比说明示例 B
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{自由图片布局}
+  % 标准 picture 环境：坐标原点在画布左下角，单位为 bp。
+  % 画布位于正文内；移动图片时一并调整对应说明的位置。
+  % 本例使用 840 × 280 bp 画布，修改页面尺寸或正文边距后需重新检查。
+  \par
+  {\centering
+    \setlength{\unitlength}{1bp}
+    \begin{picture}(840,280)
+      \put(20,90){\includegraphics[width=145bp,height=145bp,keepaspectratio]{assets/logos/bit-emblem-color.pdf}}
+      \put(20,48){\parbox{145bp}{\captionof{figure}{校徽}\label{fig:free-emblem}}}
+      \put(245,185){\includegraphics[width=500bp,height=100bp,keepaspectratio]{assets/logos/bit-lockup-horizontal-color-black.pdf}}
+      \put(245,145){\parbox{500bp}{\captionof{figure}{横向标识}\label{fig:free-school}}}
+      \put(430,35){\includegraphics[width=320bp,height=100bp,keepaspectratio]{assets/logos/pi-control-lab-logo.png}}
+      \put(430,0){\parbox{320bp}{\captionof{figure}{实验室标识}\label{fig:free-lab}}}
+    \end{picture}\par
+  }
+  \medskip
+  自由布局说明示例：不同尺寸的图片按内容安排位置。
+\end{frame}

@@ -1,0 +1,53 @@
+% !TeX program = xelatex
+\documentclass[aspectratio=169,20pt]{beamer}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{booktabs}
+\numberwithin{equation}{section} % 按章自动编号，例如 (2.1)
+\usepackage[backend=bibtex,style=numeric,sorting=nyt,isbn=false,url=false]{biblatex}
+% 文献按作者、年份、标题排序；latexmk 自动运行 BibTeX。
+\renewcommand*{\mkbibacro}[1]{\MakeUppercase{#1}}
+\addbibresource{references.bib}
+\renewcommand*{\bibfont}{\normalsize}
+% 模板固定标签语言：zh 中文，en 英文；不翻译正文或用户填写的信息。
+\newcommand{\DeckLanguage}{zh}
+\newcommand{\DeckText}[2]{\ifdefstring{\DeckLanguage}{en}{#2}{#1}}
+\newcommand{\DeckToday}{\DeckText{\today}{%
+  \ifcase\month\or January\or February\or March\or April\or May\or June\or
+  July\or August\or September\or October\or November\or December\fi
+  ~\number\day, \number\year}}
+% 全文 Logo 开关，改为 false 隐藏相应标识。请放在主题引用之前。
+\newcommand{\SchoolLogoVisible}{true} % 学校 Logo：true 显示，false 隐藏
+\newcommand{\LabLogoVisible}{true}    % 实验室 Logo：true 显示，false 隐藏
+
+% \input{theme/bit-green.tex}
+% \input{theme/bit-red.tex}
+\input{theme/pico-blue.tex}
+
+\title{学术汇报模板示例}
+\subtitle{文字、公式、表格、信息栏与图片布局}
+\author{汇报人姓名}
+\advisor{导师姓名}
+\closingmessage{敬请批评指导，欢迎交流讨论！}
+\date{\DeckToday} % 自动日期跟随语言开关；正式报告可改为固定日期
+
+\begin{document}
+\nocite{*} % 末尾列出文献库中全部条目
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}[plain]{\AgendaTitle}
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+% 章节顺序由下方的输入顺序决定，编号自动生成。
+\input{sections/01-text.tex}
+\input{sections/02-math-tables.tex}
+\input{sections/03-bars-references.tex}
+\input{sections/04-layout-images.tex}
+
+% 最后一页兼作结束语与参考文献声明。
+\begin{frame}[plain]
+  \closingpage{\printbibliography[heading=none]}
+\end{frame}
+\end{document}

@@ -1,0 +1,37 @@
+% !TeX root = ../main.tex
+
+\section{信息栏与参考文献}
+\subsection{结论栏}
+\begin{frame}{\subsecname}
+  结论栏示例文字：正文用于介绍依据或观察。
+  \par\bigskip
+  页底结论栏用一句话概括本页希望听众记住的内容。
+  \takeaway{结论栏示例：这里填写\keypoint{本页的关键结论}。}
+\end{frame}
+
+\subsection{警示栏}
+\begin{frame}{\subsecname}
+  警示栏示例文字：这里说明假设、限制或需要留意的事项。
+  \par\bigskip
+  红色警示栏用于提醒，不作为普通正文的默认装饰。
+  \warningbar{警示栏示例：这里填写\keypoint{适用条件或注意事项}。}
+\end{frame}
+
+\subsection{页内参考文献栏}
+\begin{frame}{\subsecname}
+  参考文献栏示例：用于声明当前页的资料来源。
+  \par\bigskip
+  正文引用示例：\cite{demo-reference}。
+  \par\bigskip
+  文献库中的条目为明确标注的占位示例，正式使用前请替换。
+  \referencebar{参考文献栏示例：\cite{demo-reference} \citetitle{demo-reference}。}
+\end{frame}
+
+% 同一小节的第二页：自定义页标题，并组合参考文献栏与结论栏。
+\begin{frame}{参考文献栏与结论栏组合}
+  组合示例文字：本页同时展示来源声明与关键结论。
+  \par\bigskip
+  参考文献栏位于结论栏上方，页码保留在右下角。
+  \referencebar{参考文献栏示例：\cite{demo-reference} \citetitle{demo-reference}。}
+  \takeaway{结论栏示例：这里填写\keypoint{本页的关键结论}。}
+\end{frame}

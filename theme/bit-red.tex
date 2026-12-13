@@ -1,0 +1,22 @@
+% !TeX root = ../main.tex
+
+% 延安红风格（主色取自用户提供的目录参考图，非已核验官方色值）。只加载一个主题。
+\providecommand{\DeckText}[2]{#1}
+\providecommand{\SchoolLogoVisible}{true}
+\providecommand{\LabLogoVisible}{true}
+\newif\ifShowSchoolLogo
+\newif\ifShowLabLogo
+\ifdefstring{\SchoolLogoVisible}{true}{\ShowSchoolLogotrue}{\ShowSchoolLogofalse}
+\ifdefstring{\LabLogoVisible}{true}{\ShowLabLogotrue}{\ShowLabLogofalse}
+
+\definecolor{Brand}{HTML}{940B01}
+\definecolor{TakeawayRed}{HTML}{BF0000}
+\definecolor{Ink}{HTML}{302526}
+\definecolor{Muted}{HTML}{78696B}
+\definecolor{Completed}{HTML}{A99C9D}
+\colorlet{HeadingRule}{Brand!25}
+\newcommand{\HeadingRuleWidth}{1bp}
+\colorlet{PageHeading}{Brand}
+\colorlet{TocEntry}{Brand}
+
+\input{theme/layout.tex}

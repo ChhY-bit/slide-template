@@ -1,0 +1,278 @@
+% !TeX root = ../main.tex
+
+% 三个主题共用的版式与组件。通过主题文件加载，不在 main 中直接加载。
+\newcommand{\BrandLockup}{assets/logos/bit-automation-lockup.png}
+% 原图 150 dpi，四边仅裁去透明留白。
+\newcommand{\InstitutionLogo}[1]{%
+  \ifShowSchoolLogo
+    \includegraphics[trim=16bp 18bp 14bp 17bp,clip,width=#1]{\BrandLockup}%
+  \fi}
+\newcommand{\LabLogo}{assets/logos/pi-control-lab-logo.png}
+\newcommand{\LabMark}[1]{%
+  \ifShowLabLogo\includegraphics[width=#1]{\LabLogo}\fi}
+
+% 字体与页面尺寸
+\usefonttheme{professionalfonts}
+% 正文公式引用整体使用主题色，包括编号两侧的括号。
+\let\OriginalEquationReference\eqref
+\renewcommand{\eqref}[1]{{\color{Brand}\OriginalEquationReference{#1}}}
+
+% Widescreen PDF, 1 bp = 1/72 inch.
+\geometry{paperwidth=960bp,paperheight=540bp}
+\renewcommand{\normalsize}{%
+  \fontsize{24.2bp}{30bp}\selectfont
+  \abovedisplayskip=14bp plus 3bp minus 4bp
+  \belowdisplayskip=\abovedisplayskip
+  \abovedisplayshortskip=8bp
+  \belowdisplayshortskip=10bp}
+\normalsize
+\setbeamerfont{normal text}{size=\normalsize}
+% 列表沿用正文字体，以符号、缩进及字号表达层级。
+\setbeamerfont{itemize/enumerate body}{size*={26bp}{33bp},series=\mdseries}
+\setbeamerfont{itemize/enumerate subbody}{size*={24bp}{30bp},series=\mdseries}
+\setbeamerfont{itemize/enumerate subsubbody}{size*={24bp}{30bp},series=\mdseries}
+\setbeamertemplate{itemize item}{\(\bullet\)}
+\setbeamertemplate{itemize subitem}{\raisebox{.15ex}{\rule{.3em}{.3em}}}
+\setbeamertemplate{itemize subsubitem}{\(\circ\)}
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setbeamertemplate{enumerate subitem}{(\alph{enumii})}
+\setbeamertemplate{enumerate subsubitem}{(\roman{enumiii})}
+\setlength{\leftmargini}{34bp}
+\setlength{\leftmarginii}{30bp}
+\setlength{\leftmarginiii}{30bp}
+\makeatletter
+\apptocmd{\@listi}{\itemsep=8bp\topsep=6bp}{}{}
+\apptocmd{\@listii}{\itemsep=5bp\topsep=5bp}{}{}
+\apptocmd{\@listiii}{\itemsep=4bp\topsep=4bp}{}{}
+\makeatother
+\setbeamerfont{caption}{size=\normalsize}
+% 图片按章编号；普通 figure 与自由布局中的 captionof 共用同一计数器。
+\RequirePackage{capt-of}
+\numberwithin{figure}{section}
+\makeatletter
+\setbeamertemplate{caption}{%
+  \ifdefstring{\@captype}{figure}{%
+    {\fontsize{20bp}{25bp}\selectfont\color{Muted}%
+     \DeckText{图}{Fig.~}\insertcaptionnumber\quad\insertcaption\par}%
+  }{%
+    \insertcaptionname~\insertcaptionnumber\quad\insertcaption\par}%
+}
+\makeatother
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=Brand}
+\setbeamercolor{alerted text}{fg=Brand}
+\setbeamerfont{frametitle}{size*={32bp}{38bp},series=\bfseries}
+\setbeamerfont{page heading}{size*={28bp}{34bp},series=\bfseries}
+\setbeamerfont{agenda heading}{size*={36bp}{43bp},series=\bfseries}
+\setbeamerfont{agenda entry}{size*={30bp}{37bp}}
+\setbeamerfont{title}{size*={52bp}{63bp},series=\bfseries}
+\setbeamerfont{subtitle}{size*={36bp}{45bp}}
+\setbeamertemplate{navigation symbols}{}
+\newlength{\DeckMargin}
+\setlength{\DeckMargin}{18.9mm}
+% 页眉、页脚比正文更靠近页面边缘。
+\newlength{\EdgeMargin}
+\setlength{\EdgeMargin}{8mm}
+\setbeamersize{text margin left=\DeckMargin,text margin right=\DeckMargin}
+\newcommand{\SubsectionNumber}[2]{#1.#2}
+
+% 页码与封面
+\newcommand{\DeckPage}{%
+  {\fontsize{21bp}{25bp}\selectfont
+   \insertpagenumber\,/\,\insertdocumentendpage}}
+\newcommand{\insertadvisor}{}
+\newcommand{\advisor}[1]{\renewcommand{\insertadvisor}{#1}}
+\setbeamertemplate{title page}{%
+  \vbox to .88\paperheight{%
+    \hbox to \textwidth{%
+      \CenterVertically{\LabMark{65.1mm}}\hfil
+      \raisebox{\dimexpr-.5\height\relax}{\InstitutionLogo{151.2mm}}}
+    \vfill
+    {\centering\color{Brand}\usebeamerfont{title}\inserttitle\par}
+    \vskip 6.3mm
+    {\centering\usebeamerfont{subtitle}\insertsubtitle\par}
+    \vfill
+    \hbox to \textwidth{%
+      \begin{minipage}[b]{.64\textwidth}
+        \normalsize\raggedright
+        {\color{Muted}\DeckText{汇报人}{Presenter}}\quad\insertauthor\par
+        \vskip 8bp
+        {\color{Muted}\DeckText{导\hspace{1em}师}{Supervisor}}\quad\insertadvisor\par
+      \end{minipage}\hfill
+      {\normalsize\color{Muted}\insertdate}%
+    }
+  }}
+
+% 正文页眉
+\newcommand{\HeaderLogoWidth}{107.1mm}
+\newlength{\HeaderLogoSpace}
+\ifShowSchoolLogo
+  \setlength{\HeaderLogoSpace}{\dimexpr\HeaderLogoWidth+8.4mm\relax}
+\else
+  \setlength{\HeaderLogoSpace}{0pt}
+\fi
+\newcommand{\HeaderLogo}{\InstitutionLogo{\HeaderLogoWidth}}
+\newif\ifSectionAgenda
+\setbeamertemplate{frametitle}{%
+  \vskip 1.5mm
+  \hbox to \textwidth{%
+    \hskip\dimexpr\EdgeMargin-\DeckMargin\relax
+    \hbox to \dimexpr\paperwidth-2\EdgeMargin\relax{%
+    \parbox[c]{\dimexpr\paperwidth-2\EdgeMargin-\HeaderLogoSpace\relax}{%
+      \raggedright
+      \ifSectionAgenda\usebeamerfont{agenda heading}%
+      \else\ifnum\value{section}=0 \usebeamerfont{agenda heading}\fi\fi
+      \strut
+      \ifSectionAgenda\insertframetitle
+      \else\ifnum\value{section}>0
+        \insertsectionnumber\enspace\insertsectionhead
+      \else\insertframetitle\fi\fi
+      \strut}\hfil
+    \raisebox{\dimexpr-.5\height+.5ex\relax}{\HeaderLogo}}\hss}
+  \vskip 1mm
+  \nointerlineskip
+  \hbox to \textwidth{\hskip-\DeckMargin
+    {\color{HeadingRule}\rule{\paperwidth}{\HeadingRuleWidth}}\hss}%
+  \nointerlineskip
+  \ifSectionAgenda\else\ifnum\value{section}>0
+    \vskip 3mm
+    {\raggedright\usebeamerfont{page heading}\color{PageHeading}%
+      \ifnum\value{subsection}>0
+        \SubsectionNumber{\insertsectionnumber}{\insertsubsectionnumber}\enspace
+      \fi
+      \insertframetitle\par}%
+  \fi\fi}
+
+% 总目录与章节进度页
+\newlength{\TocIndent}
+\newlength{\TocNumberWidth}
+\setlength{\TocIndent}{10.5mm}
+\setlength{\TocNumberWidth}{18mm}
+% 当前章与展开的小节共用淡色底，背景高度随内容自动增长。
+\newcommand{\TocPanel}[1]{%
+  \ifSectionAgenda
+    \ifnum\inserttocsectionnumber=\value{section}
+      {\setlength{\fboxsep}{0pt}%
+       \colorbox{Brand!6}{\parbox{\textwidth}{#1}}}%
+    \else #1\fi
+  \else #1\fi}
+\setbeamertemplate{section in toc}{%
+  \TocPanel{%
+  \ifSectionAgenda\ifnum\inserttocsectionnumber=\value{section}\vskip 20bp\fi\fi
+  \leavevmode\usebeamerfont{agenda entry}\color{TocEntry}%
+  \ifSectionAgenda
+    \ifnum\inserttocsectionnumber<\value{section}\color{Completed}\fi
+    \ifnum\inserttocsectionnumber=\value{section}%
+      \color{Brand}\bfseries%
+    \fi
+  \fi
+  \hspace*{\TocIndent}%
+  \makebox[\TocNumberWidth][l]{\ifSectionAgenda\else\color{Brand}\bfseries\fi
+    \inserttocsectionnumber}%
+  \inserttocsection\par}}
+
+\setbeamertemplate{subsection in toc}{%
+  \par\nointerlineskip
+  % 首条保留章与节的距离；后续行抵消部分上行底部留白。
+  \ifnum\inserttocsubsectionnumber>1\vskip -8bp\fi
+  \TocPanel{%
+  \ifnum\inserttocsubsectionnumber=1\vskip 3mm\fi
+  {\normalsize\color{Ink}\raggedright
+   \leftskip=\dimexpr\TocIndent+\TocNumberWidth\relax\hangindent=\TocNumberWidth
+   \noindent\makebox[\TocNumberWidth][l]{\color{Brand}\SubsectionNumber{\inserttocsectionnumber}{\inserttocsubsectionnumber}}%
+   \inserttocsubsection\par}\vskip 14bp}\par}
+
+\setbeamertemplate{frametitle continuation}[from second]
+\newcommand{\AgendaTitle}{\DeckText{目录}{Outline}}
+\AtBeginSection[]{%
+  \SectionAgendatrue
+  \begin{frame}[plain]{\AgendaTitle}
+    \tableofcontents[subsectionstyle=show/show/hide,subsubsectionstyle=hide]
+  \end{frame}
+  \SectionAgendafalse}
+
+% 普通页脚与横幅共用页码区域
+\newlength{\PageSlotWidth}
+\setlength{\PageSlotWidth}{134bp}
+\newcommand{\CenterVertically}[1]{%
+  \raisebox{\dimexpr-.5\height+.5\depth\relax}{#1}}
+\newcommand{\PageSlot}{%
+  \hbox to \PageSlotWidth{\hfil
+    \CenterVertically{\DeckPage}\hskip\EdgeMargin}}
+\newcommand{\BannerLeading}{32bp}
+\definecolor{TakeawayYellow}{HTML}{FFFF00}
+\newcommand{\keypoint}[1]{\textcolor{TakeawayYellow}{#1}}
+\newcommand{\BannerText}{white}
+\newcommand{\BannerFill}{Brand}
+\newsavebox{\TakeawayBox}
+\newlength{\FooterHeight}
+\setlength{\FooterHeight}{48bp}
+\newcommand{\BannerPadding}{\vspace*{\dimexpr(\FooterHeight-\BannerLeading)/2\relax}}
+\newcommand{\TakeawayPage}{0}
+\newcommand{\takeaway}[1]{\FooterBanner{Brand}{#1}}
+\newcommand{\warningbar}[1]{\FooterBanner{TakeawayRed}{#1}}
+\newcommand{\FooterBanner}[2]{%
+  \par
+  \xdef\TakeawayPage{\number\value{page}}%
+  \def\BannerText{white}\def\BannerFill{#1}%
+  \global\setbox\TakeawayBox=\hbox{%
+    \setlength{\fboxsep}{0pt}%
+    \colorbox{\BannerFill}{%
+      \CenterVertically{\parbox{\dimexpr\paperwidth-\PageSlotWidth-1bp\relax}{%
+        \BannerPadding
+        \centering\leftskip=20bp plus 1fil\rightskip=20bp plus 1fil
+        \fontsize{26bp}{\BannerLeading}\selectfont\bfseries\color{\BannerText}\strut#2\strut\par
+        \BannerPadding}}%
+      {\color{\BannerText!30!\BannerFill}\rule[-17bp]{1bp}{34bp}}%
+      {\color{\BannerText}\PageSlot}}}%
+  \vskip\dimexpr\ht\TakeawayBox+\dp\TakeawayBox-\FooterHeight+2bp\relax}
+
+\newsavebox{\ReferenceBox}
+\newcommand{\ReferencePage}{0}
+\newcommand{\referencebar}[1]{%
+  \par
+  \xdef\ReferencePage{\number\value{page}}%
+  \global\setbox\ReferenceBox=\vbox{%
+    \hbox{\hskip\DeckMargin
+      \setlength{\fboxsep}{8bp}%
+      \colorbox{Brand!5}{%
+        \parbox{\dimexpr\textwidth-16bp\relax}{%
+          \fontsize{17bp}{22bp}\selectfont\color{Muted}#1}}}%
+    \vskip 6bp}%
+  \vskip\dimexpr\ht\ReferenceBox+\dp\ReferenceBox\relax}
+\newcommand{\insertclosingmessage}{}
+\newcommand{\closingmessage}[1]{\renewcommand{\insertclosingmessage}{#1}}
+\newcommand{\closingpage}[1]{%
+  \vbox to .88\paperheight{%
+    \hbox to \textwidth{%
+      \CenterVertically{\LabMark{65.1mm}}\hfil
+      \CenterVertically{\InstitutionLogo{151.2mm}}}%
+    \vfill
+    {\centering\color{Brand}\fontsize{40bp}{56bp}\selectfont\bfseries
+      \insertclosingmessage\par}
+    \vfill
+    {\color{Brand!25}\hrule height 1bp}
+    \vskip 10bp
+    {\normalsize\color{Brand}\bfseries\DeckText{参考文献}{References}\par}
+    \vskip 6bp
+    {\color{Muted}%
+      \renewcommand*{\bibfont}{\fontsize{18bp}{24bp}\selectfont}%
+      \setlength{\bibitemsep}{6bp}%
+      #1\par}%
+  }}
+
+\setbeamertemplate{footline}{\vbox{%
+  \ifnum\value{page}=\ReferencePage\relax
+    \vbox to 0pt{\vss\copy\ReferenceBox}\nointerlineskip
+  \fi
+
+  \ifnum\value{page}=\TakeawayPage\relax
+    \copy\TakeawayBox
+  \else
+  \vbox to \FooterHeight{%
+    \color{Muted}\hbox{{\color{Brand}\smash{\rule[-1bp]{\paperwidth}{1bp}}}}
+    \nointerlineskip\vfil
+    \hbox to \paperwidth{\hskip\EdgeMargin
+      \CenterVertically{\LabMark{48mm}}%
+      \hfil\PageSlot}
+    \vfil}\fi}}
