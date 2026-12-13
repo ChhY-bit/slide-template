@@ -116,3 +116,34 @@
   \medskip
   自由布局说明示例：不同尺寸的图片按内容安排位置。
 \end{frame}
+
+\subsection{轻量修饰}
+\begin{frame}{浅底、细框与轻阴影}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.53\textwidth}
+      % 无边框浅底：突出一段说明，不改变正文的字号。
+      \begin{tcolorbox}[deck tinted]
+        \alert{无边框浅底示例}\par\medskip
+        这里填写定义、假设或需要关注的关键说明。
+      \end{tcolorbox}
+      \par\bigskip
+      % 细框公式：保留自动编号及标签引用。
+      \begin{tcolorbox}[deck outlined]
+        \alert{浅底细框示例}
+        \begin{equation}\label{eq:framed-mean}
+          \bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i .
+        \end{equation}
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{.41\textwidth}
+      % 轻阴影仅用于这张独立卡片；图片比例保持不变。
+      \begin{tcolorbox}[deck shadowed]
+        \centering
+        \includegraphics[width=\linewidth,height=145bp,keepaspectratio]{assets/logos/bit-emblem-color.pdf}
+        \captionof{figure}{轻阴影图片卡片}\label{fig:shadow-card}
+      \end{tcolorbox}
+      \par\bigskip
+      修饰说明示例：浅色边界与轻阴影突出独立图片。
+    \end{column}
+  \end{columns}
+\end{frame}

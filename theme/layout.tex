@@ -13,6 +13,17 @@
 
 % 字体与页面尺寸
 \usefonttheme{professionalfonts}
+% 轻量修饰样式：按需使用，不改变普通正文、公式或图片的默认外观。
+\RequirePackage[skins]{tcolorbox}
+\tcbset{
+  deck base/.style={enhanced,sharp corners,left=14bp,right=14bp,
+    top=12bp,bottom=12bp,before skip=0bp,after skip=0bp,
+    coltext=Ink,fontupper=\normalfont\normalsize},
+  deck tinted/.style={deck base,colback=Brand!5,colframe=Brand!5,boxrule=0bp},
+  deck outlined/.style={deck base,colback=Brand!3,colframe=Brand!40,boxrule=.8bp},
+  deck shadowed/.style={deck base,colback=white,colframe=black!15,boxrule=.6bp,
+    drop shadow={black!10!white}}
+}
 % 正文公式引用整体使用主题色，包括编号两侧的括号。
 \let\OriginalEquationReference\eqref
 \renewcommand{\eqref}[1]{{\color{Brand}\OriginalEquationReference{#1}}}
