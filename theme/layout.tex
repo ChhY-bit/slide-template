@@ -27,6 +27,11 @@
 % 正文公式引用整体使用主题色，包括编号两侧的括号。
 \let\OriginalEquationReference\eqref
 \renewcommand{\eqref}[1]{{\color{Brand}\OriginalEquationReference{#1}}}
+% 图表名称与编号组成一个主题色链接，ref* 避免嵌套超链接。
+\DeclareRobustCommand{\figref}[1]{%
+  \hyperref[#1]{\textcolor{Brand}{\DeckText{图}{Fig.~}\ref*{#1}}}}
+\DeclareRobustCommand{\tabref}[1]{%
+  \hyperref[#1]{\textcolor{Brand}{\DeckText{表}{Table~}\ref*{#1}}}}
 
 % Widescreen PDF, 1 bp = 1/72 inch.
 \geometry{paperwidth=960bp,paperheight=540bp}
@@ -60,13 +65,16 @@
 % 图片按章编号；普通 figure 与自由布局中的 captionof 共用同一计数器。
 \RequirePackage{capt-of}
 \numberwithin{figure}{section}
+\numberwithin{table}{section}
 \makeatletter
 \setbeamertemplate{caption}{%
   \ifdefstring{\@captype}{figure}{%
     {\fontsize{20bp}{25bp}\selectfont\color{Muted}%
      \DeckText{图}{Fig.~}\insertcaptionnumber\quad\insertcaption\par}%
   }{%
-    \insertcaptionname~\insertcaptionnumber\quad\insertcaption\par}%
+    \ifdefstring{\@captype}{table}{%
+      {\color{Muted}\DeckText{表}{Table~}\insertcaptionnumber\quad\insertcaption\par}%
+    }{\insertcaptionname~\insertcaptionnumber\quad\insertcaption\par}}%
 }
 \makeatother
 \setbeamercolor{normal text}{fg=Ink,bg=white}

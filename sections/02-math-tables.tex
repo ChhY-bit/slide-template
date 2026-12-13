@@ -30,7 +30,11 @@
 \subsection{三线表与页面引用}
 \begin{frame}{\subsecname}
   表格示例：下列文字和数值仅展示排版，不代表实验结果。
-  \begin{center}
+  \begin{table}
+    \centering
+    % 表题放在表格上方；编号按章自动生成，标签紧接 caption。
+    \caption{三线表排版示例}\label{tab:demo-values}
+    \medskip
     \renewcommand{\arraystretch}{1.2}
     \begin{tabular}{lcc}
       \toprule
@@ -40,6 +44,8 @@
       示例项二 & 3.0 & \alert{4.0}\\
       \bottomrule
     \end{tabular}
-  \end{center}
+  \end{table}
+  表格引用示例：\tabref{tab:demo-values} 展示两组占位数值。
+  \par\medskip
   页面引用示例：段落与强调见第 \pageref{demo-text} 页。
 \end{frame}
