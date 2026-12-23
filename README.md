@@ -4,6 +4,13 @@
 - 支持中英文固定标签、三种配色主题、公式图表编号、信息栏和参考文献。
 - [查看示例 PDF](main.pdf) · [组件与命令参考](docs/components.md)。
 
+## 模板预览
+
+| 封面与章节目录 | 公式与图文排版 |
+| :---: | :---: |
+| ![学术汇报封面](docs/previews/cover.png) | ![行内公式与自动编号](docs/previews/equations.png) |
+| ![高亮当前章节并展开小节的目录](docs/previews/agenda.png) | ![左文右图与自动编号的图题](docs/previews/figures.png) |
+
 ## 快速开始
 
 1. 下载或克隆项目，用 VS Code 或 TeXstudio 打开项目文件夹。
